@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Gopika — Computer Science student, aspiring AI Engineer and Software Developer, and Kuchipudi dancer." />
+  <title>Gopika | Portfolio</title>
+  <style>
+    :root {
+      --bg: #fbf8f5;
+      --surface: #ffffff;
+      --surface-2: #f3ece8;
+      --text: #292321;
+      --muted: #756b67;
+      --accent: #a34f63;
+      --accent-2: #d9a7a9;
+      --line: #e9ded9;
+      --shadow: 0 18px 50px rgba(73, 43, 43, .09);
+    }
+    body.dark {
+      --bg: #171516;
+      --surface: #211d1f;
+      --surface-2: #2b2427;
+      --text: #f7efed;
+      --muted: #c0b0ad;
+      --accent: #e39aaa;
+      --accent-2: #80505d;
+      --line: #403437;
+      --shadow: 0 18px 50px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      transition: background .25s, color .25s;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { font-weight: 850; letter-spacing: -.05em; font-size: 1.35rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 25px; }
+    .nav-links a { color: var(--muted); font-size: .92rem; font-weight: 650; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .icon-btn, .menu-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 12px;
+      cursor: pointer;
+    }
+    .menu-btn { display: none; }
+
+    .hero {
+      min-height: 680px;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 55px;
+      padding: 80px 0;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: .76rem;
+    }
+    h1 {
+      font-size: clamp(3rem, 7vw, 5.7rem);
+      line-height: .99;
+      letter-spacing: -.075em;
+      margin: 18px 0;
+    }
+    h1 em { color: var(--accent); font-style: normal; }
+    .hero p { color: var(--muted); max-width: 590px; font-size: 1.1rem; }
+    .typing { color: var(--accent); font-weight: 750; min-height: 1.8em; }
+    .actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 30px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 19px;
+      border-radius: 13px;
+      font-weight: 750;
+      border: 1px solid var(--accent);
+      transition: transform .2s, box-shadow .2s;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .primary { background: var(--accent); color: white; }
+    .secondary { color: var(--accent); background: transparent; }
+
+    .hero-art {
+      min-height: 390px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .orbit {
+      width: min(340px, 75vw);
+      aspect-ratio: 1;
+      border: 1px solid var(--accent-2);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .orbit:before, .orbit:after {
+      content: "";
+      position: absolute;
+      border: 1px dashed var(--accent-2);
+      border-radius: 50%;
+      inset: 24px;
+    }
+    .orbit:after { inset: 54px; border-style: solid; opacity: .55; }
+    .monogram {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, var(--accent), #d69aa4);
+      color: white;
+      font-family: Georgia, serif;
+      font-size: 5rem;
+      box-shadow: var(--shadow);
+      z-index: 1;
+    }
+    .float-tag {
+      position: absolute;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 9px 13px;
+      box-shadow: var(--shadow);
+      font-size: .85rem;
+      font-weight: 750;
+    }
+    .tag-one { top: 12%; right: -2%; }
+    .tag-two { bottom: 14%; left: -5%; }
+
+    section { padding: 82px 0; scroll-margin-top: 75px; }
+    .section-head { margin-bottom: 34px; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.055em; margin: 7px 0; line-height: 1.1; }
+    .section-head p { color: var(--muted); max-width: 650px; margin: 12px 0 0; }
+
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; }
+    .panel, .skill-card, .project-card, .interest-card, .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 27px;
+      box-shadow: var(--shadow);
+    }
+    .panel p { color: var(--muted); margin-top: 0; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .fact { background: var(--surface-2); border-radius: 15px; padding: 17px; }
+    .fact strong { display: block; font-size: 1.3rem; color: var(--accent); }
+    .fact span { color: var(--muted); font-size: .86rem; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .skill-card h3, .project-card h3, .interest-card h3 { margin: 0 0 8px; }
+    .skill-card p, .project-card p, .interest-card p {
+      color: var(--muted);
+      margin: 0;
+      font-size: .95rem;
+    }
+    .skill-icon { font-size: 1.6rem; margin-bottom: 12px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .chip {
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--surface-2);
+      border-radius: 99px;
+      padding: 6px 11px;
+    }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project-card { display: flex; flex-direction: column; min-height: 230px; }
+    .project-card .status {
+      color: var(--accent);
+      font-size: .76rem;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-weight: 850;
+      margin-bottom: 10px;
+    }
+    .project-card p { flex: 1; }
+    .project-card a { color: var(--accent); font-weight: 750; margin-top: 18px; }
+
+    .interests-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .interest-card { display: flex; gap: 17px; align-items: flex-start; }
+    .interest-icon { font-size: 2rem; }
+
+    .contact-wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 20px; }
+    .contact-card p { color: var(--muted); }
+    .contact-links { display: grid; gap: 10px; margin-top: 20px; }
+    .contact-links a { color: var(--accent); font-weight: 750; overflow-wrap: anywhere; }
+    form { display: grid; gap: 12px; }
+    input, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+      padding: 13px 14px;
+      border-radius: 12px;
+      font: inherit;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 125px; resize: vertical; }
+
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .9rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .top { color: var(--accent); font-weight: 750; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .65s, transform .65s;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding: 70px 0 35px; gap: 20px; }
+      .hero-art { min-height: 330px; }
+      .about-grid, .contact-wrap { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        padding: 18px 22px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: inline-block; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 30px, 1100px); }
+      .skills-grid, .projects-grid, .interests-grid { grid-template-columns: 1fr; }
+      .facts { grid-template-columns: 1fr 1fr; }
+      section { padding: 62px 0; }
+      .panel, .skill-card, .project-card, .interest-card, .contact-card { padding: 21px; }
+      .tag-one { right: -2%; }
+      .tag-two { left: -2%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="#home">G<span>.</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Learning</a>
+        <a href="#interests">Beyond code</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div style="display:flex;gap:9px">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle colour theme">☾</button>
+        <button class="menu-btn" id="menuToggle" aria-label="Toggle navigation">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container hero" id="home">
+      <div>
+        <div class="eyebrow">Computer Science • Creativity • Curiosity</div>
+        <h1>Hi, I'm<br><em>Gopika.</em></h1>
+        <div class="typing" id="typingText">Aspiring AI Engineer</div>
+        <p>I'm a third-year Computer Science student exploring the world of AI and software development. I enjoy learning by building, solving problems step by step, and expressing creativity through Kuchipudi.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my journey</a>
+          <a class="btn secondary" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Decorative G monogram">
+        <div class="orbit">
+          <div class="monogram">G</div>
+          <div class="float-tag tag-one">✦ AI & technology</div>
+          <div class="float-tag tag-two">✧ Kuchipudi dancer</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">A little about me</div>
+          <h2>Learning with purpose.</h2>
+          <p>Curious about how things work, motivated by steady progress, and always open to learning something new.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel reveal">
+            <p>I'm pursuing Computer Science and Engineering and currently strengthening my foundations in programming, data structures, and machine learning. My career interests are AI Engineering and Software Development.</p>
+            <p>I believe strong fundamentals matter. So I'm revisiting Python, practising coding problems, and building my understanding of how software and AI systems work.</p>
+            <p>Outside technology, Kuchipudi has been an important part of my life. Dance has taught me discipline, patience, expression, and the value of consistent practice.</p>
+          </div>
+          <div class="facts reveal">
+            <div class="fact"><strong>3rd year</strong><span>Computer Science student</span></div>
+            <div class="fact"><strong>AI + SWE</strong><span>Career interests</span></div>
+            <div class="fact"><strong>Python</strong><span>Programming foundation</span></div>
+            <div class="fact"><strong>Kuchipudi</strong><span>Classical dance</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" style="background:var(--surface-2)">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">My toolkit</div>
+          <h2>Skills I'm growing.</h2>
+          <p>A snapshot of the technologies and concepts I've studied or am currently practising.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-icon">🐍</div>
+            <h3>Python</h3>
+            <p>Core syntax, collections, functions, file handling, and object-oriented programming foundations.</p>
+            <div class="chips"><span class="chip">Python basics</span><span class="chip">OOP</span><span class="chip">Practice</span></div>
+          </article>
+          <article class="skill-card reveal">
+            <div class="skill-icon">🧩</div>
+            <h3>Problem solving</h3>
+            <p>Building logical thinking through beginner-to-intermediate coding exercises and DSA practice.</p>
+            <div class="chips"><span class="chip">DSA</span><span class="chip">LeetCode</span><span class="chip">Logic</span></div>
+          </article>
+          <article class="skill-card reveal">
+            <div class="skill-icon">🤖</div>
+            <h3>AI & Machine Learning</h3>
+            <p>Learning core ML workflows, model evaluation, regression, clustering, and ensemble methods.</p>
+            <div class="chips"><span class="chip">Pandas</span><span class="chip">Scikit-learn</span><span class="chip">ML concepts</span></div>
+          </article>
+          <article class="skill-card reveal">
+            <div class="skill-icon">🌐</div>
+            <h3>Web foundations</h3>
+            <p>Familiar with the building blocks of web pages and currently exploring front-end development.</p>
+            <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+          </article>
+          <article class="skill-card reveal">
+            <div class="skill-icon">🗃️</div>
+            <h3>Data & databases</h3>
+            <p>Academic exposure to database concepts and working with structured data.</p>
+            <div class="chips"><span class="chip">SQL</span><span class="chip">DBMS</span><span class="chip">Data handling</span></div>
+          </article>
+          <article class="skill-card reveal">
+            <div class="skill-icon">🛠️</div>
+            <h3>Tools</h3>
+            <p>Using developer tools to practise, experiment, and improve my coding workflow.</p>
+            <div class="chips"><span class="chip">VS Code</span><span class="chip">GitHub</span><span class="chip">Jupyter</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Work in progress</div>
+          <h2>My learning journey.</h2>
+          <p>These are areas I'm actively practising. I'll add completed projects and GitHub links here as I build them.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="status">Coding practice</div>
+            <h3>Python problem solving</h3>
+            <p>Practising number-based problems, digit extraction, arithmetic operations, loops, and translating logic into working code.</p>
+            <div class="chips"><span class="chip">Python</span><span class="chip">Logic building</span></div>
+          </article>
+          <article class="project-card reveal">
+            <div class="status">Learning track</div>
+            <h3>Machine learning foundations</h3>
+            <p>Exploring data preparation, regression, classification metrics, validation, dimensionality reduction, and clustering concepts.</p>
+            <div class="chips"><span class="chip">Pandas</span><span class="chip">Scikit-learn</span></div>
+          </article>
+          <article class="project-card reveal">
+            <div class="status">Portfolio project</div>
+            <h3>Personal portfolio website</h3>
+            <p>A responsive single-page website built with HTML, CSS, and JavaScript, featuring theme switching and interactive navigation.</p>
+            <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+          </article>
+          <article class="project-card reveal">
+            <div class="status">Next milestone</div>
+            <h3>AI-powered project</h3>
+            <p>My next goal is to apply my Python and ML foundations to a small, useful project and document the process clearly.</p>
+            <div class="chips"><span class="chip">Exploring ideas</span><span class="chip">AI</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests" style="background:var(--surface-2)">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Beyond the screen</div>
+          <h2>Technology meets art.</h2>
+        </div>
+        <div class="interests-grid">
+          <article class="interest-card reveal">
+            <div class="interest-icon">💃</div>
+            <div>
+              <h3>Kuchipudi</h3>
+              <p>A classical dance form that is close to my heart. Years of learning and performing have shaped my discipline, confidence, and expressive side.</p>
+            </div>
+          </article>
+          <article class="interest-card reveal">
+            <div class="interest-icon">📚</div>
+            <div>
+              <h3>Continuous learning</h3>
+              <p>I enjoy breaking challenging topics into small steps, practising consistently, and understanding the “why” behind what I learn.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Say hello</div>
+          <h2>Let's connect.</h2>
+          <p>Open to learning opportunities, collaboration, and conversations around technology and creativity.</p>
+        </div>
+        <div class="contact-wrap">
+          <div class="contact-card reveal">
+            <h3>Gopika</h3>
+            <p>Computer Science & Engineering student<br>Aspiring AI Engineer | Software Developer</p>
+            <div class="contact-links">
+              <!-- Replace the placeholder links below with your real profiles. -->
+              <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+              <a href="mailto:your.email@example.com">your.email@example.com</a>
+            </div>
+          </div>
+          <div class="contact-card reveal">
+            <h3>Send a message</h3>
+            <p>This form opens your email app. Add your email address in the code to make it yours.</p>
+            <form id="contactForm">
+              <input id="senderName" type="text" placeholder="Your name" required />
+              <input id="senderEmail" type="email" placeholder="Your email" required />
+              <textarea id="senderMessage" placeholder="Your message..." required></textarea>
+              <button class="btn primary" type="submit">Prepare email ↗</button>
+            </form>
+            <small id="formNote" style="color:var(--muted)"></small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Gopika. Made with curiosity and care.</span>
+      <a class="top" href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // Theme switch
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeToggle.textContent =
+        document.body.classList.contains('dark') ? '☀' : '☾';
+    });
+
+    // Mobile navigation
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // Rotating introduction
+    const roles = [
+      'Aspiring AI Engineer',
+      'Future Software Developer',
+      'Python & ML Learner',
+      'Kuchipudi Dancer'
+    ];
+
+    const typingText = document.getElementById('typingText');
+    let roleIndex = 0;
+
+    setInterval(() => {
+      roleIndex = (roleIndex + 1) % roles.length;
+      typingText.textContent = roles[roleIndex];
+    }, 2300);
+
+    // Reveal sections as they enter the screen
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Highlight current navigation section
+    const sections = document.querySelectorAll('main section[id]');
+    const navItems = document.querySelectorAll('.nav-links a');
+
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navItems.forEach(item => {
+            item.classList.toggle(
+              'active',
+              item.getAttribute('href') === '#' + entry.target.id
+            );
+          });
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+
+    sections.forEach(section => {
+      sectionObserver.observe(section);
+    });
+
+    // Contact form: change this address to your real email.
+    const portfolioEmail = 'your.email@example.com';
+
+    document.getElementById('contactForm').addEventListener('submit', event => {
+      event.preventDefault();
+
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const message = document.getElementById('senderMessage').value.trim();
+
+      if (portfolioEmail === 'your.email@example.com') {
+        document.getElementById('formNote').textContent =
+          'Please replace your.email@example.com in the HTML with your real email address first.';
+        return;
+      }
+
+      const subject = encodeURIComponent('Portfolio message from ' + name);
+      const body = encodeURIComponent(
+        'From: ' + name + ' (' + email + ')\n\n' + message
+      );
+
+      window.location.href =
+        `mailto:${portfolioEmail}?subject=${subject}&body=${body}`;
+    });
+
+    // Automatically update copyright year
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
+  </script>
+</body>
+</html>
